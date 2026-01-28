@@ -119,7 +119,7 @@ def description_card():
         ],
     )
 
-
+# Genera el tablero de cotrol
 def generate_control_card():
     """
     :return: A Div containing controls for graphs.
