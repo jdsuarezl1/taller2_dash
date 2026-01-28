@@ -102,7 +102,7 @@ def plot_series(data, initial_date, proy):
     return fig
 
 
-
+# Realiza un proceso de descripcion del funcionamiento del tablero
 def description_card():
     """
     :return: A Div containing dashboard title & descriptions.
