@@ -21,7 +21,20 @@ app.config.suppress_callback_exceptions = True
 
 # Load data from csv
 def load_data():
-    # To do: Completar la función 
+    df = pd.read_csv("datos_energia.csv")
+
+    print("Columnas encontradas en el CSV:", df.columns.tolist())
+    
+    columna_fecha = 'local_timestamp'
+
+    if columna_fecha not in df.columns:
+        columna_fecha = df.columns[0]
+        print(f"Advertencia: No se encontró 'local_timestamp'. Usando '{columna_fecha}' como fecha.")
+
+    df[columna_fecha] = pd.to_datetime(df[columna_fecha])
+    df.set_index(columna_fecha, inplace=True)
+
+    return df
     
 
 # Cargar datos
